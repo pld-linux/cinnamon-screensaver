@@ -1,17 +1,17 @@
-%define	translations_version	6.6.2
+%define	translations_version	6.8.2
 Summary:	Cinnamon screensaver
 Summary(pl.UTF-8):	Wygaszacz ekranu dla środowiska Cinnamon
 Name:		cinnamon-screensaver
-Version:	6.6.1
+Version:	6.8.1
 Release:	1
 License:	GPL v2+
 Group:		X11/Applications
 #Source0Download: https://github.com/linuxmint/cinnamon-screensaver/tags
 Source0:	https://github.com/linuxmint/cinnamon-screensaver/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	fe998059982776003fb66d05b309345c
+# Source0-md5:	02e37cf89c49c7adf3047a121f5ec34c
 #Source1Download: https://github.com/linuxmint/cinnamon-translations/tags
 Source1:	https://github.com/linuxmint/cinnamon-translations/archive/%{translations_version}/cinnamon-translations-%{translations_version}.tar.gz
-# Source1-md5:	56b012e29677ac11d2f208caed30c8d6
+# Source1-md5:	c9e8d97a5e2a6c37e085873d79a87fbe
 URL:		https://github.com/linuxmint/cinnamon-screensaver
 BuildRequires:	dbus-devel
 BuildRequires:	gettext-tools
@@ -78,8 +78,6 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %doc AUTHORS NEWS README.md debian/changelog
 %attr(755,root,root) %{_bindir}/cinnamon-screensaver
-%attr(755,root,root) %{_bindir}/cinnamon-screensaver-command
-%attr(755,root,root) %{_bindir}/cinnamon-unlock-desktop
 %dir %{_libexecdir}/cinnamon-screensaver
 %attr(755,root,root) %{_libexecdir}/cinnamon-screensaver/cinnamon-screensaver-pam-helper
 %attr(755,root,root) %{_libexecdir}/cinnamon-screensaver/cs-backup-locker
@@ -88,7 +86,6 @@ rm -rf $RPM_BUILD_ROOT
 %{_libexecdir}/cinnamon-screensaver/girepository-1.0/CScreensaver-1.0.typelib
 %config(noreplace) %verify(not md5 mtime size) /etc/pam.d/cinnamon-screensaver
 %dir %{_datadir}/cinnamon-screensaver
-%attr(755,root,root) %{_datadir}/cinnamon-screensaver/cinnamon-screensaver-command.py
 %attr(755,root,root) %{_datadir}/cinnamon-screensaver/cinnamon-screensaver-main.py
 %attr(755,root,root) %{_datadir}/cinnamon-screensaver/service.py
 %{_datadir}/cinnamon-screensaver/__init__.py
